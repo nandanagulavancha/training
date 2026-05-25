@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login</title>
+	<style>
+		:root {
+			color-scheme: dark;
+			--bg-1: #07111f;
+			--bg-2: #0d1b2a;
+			--card: rgba(12, 20, 34, 0.82);
+			--card-border: rgba(255, 255, 255, 0.12);
+			--text: #f5f7fb;
+			--muted: #9cabbd;
+			--accent: #7cdbb6;
+			--accent-strong: #4ecdc4;
+			--danger: #ff7b7b;
+			--shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html, body {
+			margin: 0;
+			min-height: 100%;
+			font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+			background:
+				radial-gradient(circle at top left, rgba(124, 219, 182, 0.24), transparent 28%),
+				radial-gradient(circle at 85% 20%, rgba(78, 205, 196, 0.18), transparent 22%),
+				linear-gradient(160deg, var(--bg-1), var(--bg-2));
+			color: var(--text);
+		}
+
+		body {
+			display: grid;
+			place-items: center;
+			padding: 24px;
+			overflow-x: hidden;
+		}
+
+		.shell {
+			width: min(1040px, 100%);
+			display: grid;
+			grid-template-columns: 1.05fr 0.95fr;
+			gap: 0;
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			border-radius: 28px;
+			overflow: hidden;
+			box-shadow: var(--shadow);
+			background: rgba(6, 11, 20, 0.38);
+			backdrop-filter: blur(18px);
+		}
+
+		.hero {
+			padding: 56px;
+			position: relative;
+			background:
+				linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+				linear-gradient(145deg, rgba(124, 219, 182, 0.16), rgba(78, 205, 196, 0.06));
+			border-right: 1px solid rgba(255, 255, 255, 0.08);
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 8px 12px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.08);
+			color: var(--accent);
+			font-size: 0.85rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		.eyebrow::before {
+			content: "";
+			width: 9px;
+			height: 9px;
+			border-radius: 50%;
+			background: var(--accent);
+			box-shadow: 0 0 18px rgba(124, 219, 182, 0.85);
+		}
+
+		h1 {
+			margin: 28px 0 16px;
+			font-size: clamp(2.6rem, 5vw, 4.4rem);
+			line-height: 0.95;
+			letter-spacing: -0.05em;
+			max-width: 10ch;
+		}
+
+		.hero p {
+			margin: 0;
+			max-width: 42ch;
+			color: var(--muted);
+			font-size: 1.03rem;
+			line-height: 1.7;
+		}
+
+		.stats {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px;
+			margin-top: 40px;
+		}
+
+		.stat {
+			padding: 16px;
+			border-radius: 18px;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 1.35rem;
+			margin-bottom: 6px;
+		}
+
+		.stat span {
+			color: var(--muted);
+			font-size: 0.9rem;
+		}
+
+		.login {
+			padding: 48px 42px;
+			background: var(--card);
+		}
+
+		.login h2 {
+			margin: 0 0 10px;
+			font-size: 2rem;
+			letter-spacing: -0.03em;
+		}
+
+		.login .subtext {
+			margin: 0 0 28px;
+			color: var(--muted);
+			line-height: 1.6;
+		}
+
+		form {
+			display: grid;
+			gap: 18px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 8px;
+			font-size: 0.92rem;
+			color: #d8e2ee;
+		}
+
+		input {
+			width: 100%;
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			border-radius: 14px;
+			background: rgba(255, 255, 255, 0.05);
+			color: var(--text);
+			padding: 15px 16px;
+			font-size: 1rem;
+			outline: none;
+			transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+		}
+
+		input::placeholder {
+			color: #758396;
+		}
+
+		input:focus {
+			border-color: rgba(124, 219, 182, 0.8);
+			box-shadow: 0 0 0 4px rgba(124, 219, 182, 0.18);
+			transform: translateY(-1px);
+		}
+
+		.row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		.remember {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		.remember input {
+			width: 18px;
+			height: 18px;
+			margin: 0;
+			accent-color: var(--accent);
+		}
+
+		a {
+			color: var(--accent);
+			text-decoration: none;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		.actions {
+			margin-top: 6px;
+			display: grid;
+			gap: 14px;
+		}
+
+		.btn {
+			border: 0;
+			border-radius: 14px;
+			padding: 15px 18px;
+			font-size: 1rem;
+			font-weight: 700;
+			cursor: pointer;
+			transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+		}
+
+		.btn-primary {
+			color: #05131a;
+			background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+			box-shadow: 0 14px 30px rgba(78, 205, 196, 0.22);
+		}
+
+		.btn-secondary {
+			color: var(--text);
+			background: rgba(255, 255, 255, 0.06);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.btn:hover {
+			transform: translateY(-1px);
+		}
+
+		.btn:active {
+			transform: translateY(0);
+		}
+
+		.footer-note {
+			margin: 22px 0 0;
+			color: var(--muted);
+			font-size: 0.92rem;
+			line-height: 1.6;
+			text-align: center;
+		}
+
+		.footer-note span {
+			color: var(--danger);
+		}
+
+		@media (max-width: 900px) {
+			.shell {
+				grid-template-columns: 1fr;
+			}
+
+			.hero {
+				border-right: 0;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+			}
+		}
+
+		@media (max-width: 640px) {
+			body {
+				padding: 14px;
+			}
+
+			.hero,
+			.login {
+				padding: 28px 22px;
+			}
+
+			.stats {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<section class="hero" aria-label="Login page introduction">
+			<div class="eyebrow">Welcome back</div>
+			<h1>Sign in to continue your flow.</h1>
+			<p>
+				Access your dashboard, track progress, and pick up where you left off.
+				This login page is designed to be fast, clean, and easy to use on any screen.
+			</p>
+
+			<div class="stats" aria-hidden="true">
+				<div class="stat">
+					<strong>24/7</strong>
+					<span>secure access</span>
+				</div>
+				<div class="stat">
+					<strong>2 sec</strong>
+					<span>quick sign in</span>
+				</div>
+				<div class="stat">
+					<strong>100%</strong>
+					<span>responsive</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="login" aria-label="Login form">
+			<h2>Login</h2>
+			<p class="subtext">Enter your account details below to get started.</p>
+
+			<form>
+				<div>
+					<label for="email">Email address</label>
+					<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+				</div>
+
+				<div>
+					<label for="password">Password</label>
+					<input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+				</div>
+
+				<div class="row">
+					<label class="remember" for="remember">
+						<input id="remember" name="remember" type="checkbox" />
+						Remember me
+					</label>
+					<a href="#">Forgot password?</a>
+				</div>
+
+				<div class="actions">
+					<button class="btn btn-primary" type="submit">Sign In</button>
+					<button class="btn btn-secondary" type="button">Continue with Google</button>
+				</div>
+			</form>
+
+			<p class="footer-note">
+				New here? <a href="#">Create an account</a> <span>•</span> It only takes a minute.
+			</p>
+		</section>
+	</main>
+</body>
+</html>
